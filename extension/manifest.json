@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "dsh-edge-use",
+  "description": "__MSG_extDescription__",
+  "version": "0.33.0",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "storage",
+    "alarms",
+    "downloads",
+    "webNavigation",
+    "contextMenus",
+    "offscreen",
+    "clipboardWrite",
+    "clipboardRead"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "dsh-edge-use",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src ws:"
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "commands": {
+    "emergency-stop": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "Stop dsh-edge-use: reject every page-changing action until resumed"
+    }
+  }
+}
