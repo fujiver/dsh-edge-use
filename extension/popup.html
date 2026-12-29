@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>dsh-edge-use</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header>
+    <img class="mark" src="icon-48.png" alt="">
+    <div class="brand-text">
+      <h1>dsh-edge-use</h1>
+      <p class="tagline" data-i18n="tagline">Connect all your Harness instances with your browser</p>
+    </div>
+  </header>
+  <main>
+    <section class="card" aria-label="Connection status" data-i18n-aria-label="sectionConnectionStatus">
+      <div class="status-row"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" data-i18n="statusChecking">Checking connections…</p></div>
+      <ul id="connections" aria-label="Paired Harness connections" data-i18n-aria-label="connectionsAria"></ul>
+    </section>
+
+    <section class="card" aria-label="Pairing" data-i18n-aria-label="sectionPair">
+      <form id="pair-form">
+        <p class="notice" id="permission-help" data-i18n="permissionHelp">Once connected, Harness can read and operate every normal web page in this Edge, including sites you're already signed in to. Page content, screenshots, and debugging data may be sent to the model service you configured.</p>
+        <div class="pair-row">
+          <input id="code" aria-label="Pairing code" data-i18n-aria-label="pairCodeAria" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" placeholder="Paste the 8-character pairing code" data-i18n-placeholder="pairCodePlaceholder">
+          <button class="primary" type="submit" data-i18n="connect">Connect</button>
+        </div>
+        <p id="error" role="alert"></p>
+        <details class="advanced">
+          <summary data-i18n="advancedServer">Advanced: server address</summary>
+          <label class="setting-title" for="server-host" data-i18n="serverMachine">Machine running Harness</label>
+          <input id="server-host" aria-label="Server address" data-i18n-aria-label="serverAddressAria" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="127.0.0.1">
+          <p class="meta" data-i18n="serverHintDefault">Defaults to 127.0.0.1. Only loopback or private IP addresses are accepted (10/8, 172.16/12, 192.168/16, 169.254/16, ::1, fc00::/7, fe80::/10); hostnames are not allowed. Reconnect after changing it.</p>
+          <p class="meta" data-i18n="serverHintPlaintext">Page content, screenshots, and debugging data are sent to this machine in plain text, so only private and loopback addresses are allowed here. For a public server, use an SSH tunnel to this machine.</p>
+        </details>
+      </form>
+    </section>
+
+    <section class="card panel" aria-label="Tabs being debugged" data-i18n-aria-label="sectionTabs">
+      <div class="setting">
+        <div class="setting-row">
+          <div class="setting-head">
+            <h2 class="card-title" data-i18n="tabsTitle">Tabs being debugged</h2>
+            <button type="button" class="q" aria-expanded="false" aria-controls="tip-tabs" aria-label="About tabs being debugged" data-i18n-aria-label="tabsHelpAria">?</button>
+          </div>
+        </div>
+        <div class="tip" id="tip-tabs"><p data-i18n="tabsTip">After connecting, the AI picks pages automatically with no per-page approval. Click “Disconnect all” to stop everything.</p></div>
+      </div>
+      <ul id="tabs"><li data-i18n="tabsEmpty">No tabs are being debugged right now</li></ul>
+    </section>
+
+    <section class="card settings" aria-label="Behavior settings" data-i18n-aria-label="sectionSettings">
+      <div class="setting">
+        <div class="setting-row">
+          <div class="setting-head">
+            <label class="setting-title" for="foreground" data-i18n="runMode">Run mode</label>
+            <button type="button" class="q" aria-expanded="false" aria-controls="tip-foreground" aria-label="About run mode" data-i18n-aria-label="runModeAria">?</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="foreground" checked><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <div class="tip" id="tip-foreground">
+          <p data-i18n="runModeTipP1">Foreground mode: brings Edge to the front whenever real input is needed. This is the default and behaves like 0.24.0. Turn this switch off to run ordinary clicks, native selects, and element-based scrolling inside the page without stealing window focus.</p>
+          <p data-i18n="runModeTipP2">In background mode, real input still switches tabs within the Edge window; if the window is minimized or fully covered, the action returns PAGE_HIDDEN and you restore the window.</p>
+        </div>
+      </div>
+
+      <div class="setting">
+        <div class="setting-row">
+          <div class="setting-head">
+            <label class="setting-title" for="force-close" data-i18n="forceClose">Close without asking</label>
+            <span class="setting-note" data-i18n="defaultOn">On by default</span>
+            <button type="button" class="q" aria-expanded="false" aria-controls="tip-force-close" aria-label="About closing without asking" data-i18n-aria-label="forceCloseAria">?</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="force-close" checked><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <div class="tip" id="tip-force-close">
+          <p data-i18n="forceCloseTipP1">On: when the agent closes a tab, close it directly without the page's “Leave site?” prompt; unsaved page changes are discarded.</p>
+          <p data-i18n="forceCloseTipP2">Off: keep the prompt so you can choose to leave or cancel. Changes take effect immediately. Automatic cleanup of idle tabs isn't affected: it always closes directly so cleanup can't get stuck on a dialog.</p>
+        </div>
+      </div>
+
+      <div class="setting">
+        <div class="setting-row">
+          <div class="setting-head">
+            <label class="setting-title" for="idle-close" data-i18n="idleClose">Close idle tabs (on by default)</label>
+            <button type="button" class="q" aria-expanded="false" aria-controls="tip-idle" aria-label="About closing idle tabs" data-i18n-aria-label="idleCloseAria">?</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="idle-close"><span class="track"><span class="knob"></span></span></label>
+        </div>
+        <div class="duration-row">
+          <span data-i18n="idlePrefix">Close tabs idle for</span>
+          <input class="duration-input" id="idle-minutes" type="number" min="0" max="600" step="1" value="30" inputmode="numeric" aria-label="Idle minutes" data-i18n-aria-label="idleMinutesAria" aria-describedby="idle-error">
+          <span data-i18n="idleMinutesUnit">min</span>
+          <input class="duration-input" id="idle-seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric" aria-label="Idle seconds" data-i18n-aria-label="idleSecondsAria" aria-describedby="idle-error">
+          <span data-i18n="idleSecondsUnit">sec</span>
+        </div>
+        <p id="idle-error" class="error" role="alert"></p>
+        <p id="idle-tracking" class="meta"></p>
+        <div class="tip" id="tip-idle">
+          <p data-i18n="idleTipP1">Defaults to 30 min 0 sec; set anything from 1 second to 600 minutes. When on, tabs opened by the agent that are no longer being debugged and have had no activity for that long are closed automatically. Only pages opened by the agent are handled; your own tabs, tabs being debugged, leased tabs, and pinned tabs are never closed.</p>
+          <p data-i18n="idleTipP2">Turn this switch off to keep those tabs and clean them up manually with edge_cleanup when needed. Changes take effect immediately.</p>
+        </div>
+      </div>
+    </section>
+
+    <button id="disconnect" class="secondary" data-i18n="disconnectAll">Disconnect all</button>
+  </main>
+  <footer>
+    <p><span data-i18n="footerNote">Local connection · Not sent to the extension author's servers</span> · <span id="version"></span></p>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
